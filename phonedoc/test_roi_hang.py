@@ -6,10 +6,24 @@ from hang_doi import LinkedQueue
 
 
 def test_roi_may_cuoi_hang():
-    # HOAN_THIEN
-    assert False, "Chưa viết test"
+    q = LinkedQueue()
+    q.enqueue("BH001")
+    q.enqueue("BH002")
+    q.enqueue("BH003")
+
+    assert q.roi_hang("BH003") is True
+
+    q.enqueue("BH004")
+
+    assert q.to_list() == ["BH001", "BH002", "BH004"]
 
 
 def test_roi_may_dau_hang():
-    # HOAN_THIEN
-    assert False, "Chưa viết test"
+    q = LinkedQueue()
+    q.enqueue("BH001")
+    q.enqueue("BH002")
+
+    ket_qua = q.roi_hang("BH001")
+
+    assert ket_qua is True
+    assert q.dequeue() == "BH002"
